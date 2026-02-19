@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNU IPPNU | Jambudesa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+            line-height: 1.6;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #78716c;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1c1917;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #46d051;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1c1917;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #78716c;
+        }
+
+        /* Mobile menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #1c1917;
+            margin: 4px 0;
+            transition: 0.2s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(28, 25, 23, 0.05);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            color: #57534e;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #57534e;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: #1c1917;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #292524;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1c1917;
+            color: #1c1917;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: #1c1917;
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        section:nth-child(even) {
+            background: #f5f5f4;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: #d6d3d1;
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .card h3 {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #57534e;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            color: #57534e;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #1c1917;
+        }
+
+        .stat-item p {
+            font-size: 0.875rem;
+            color: #78716c;
+            margin: 0;
+        }
+
+        .about-image {
+            background: #e7e5e4;
+            border-radius: 32px;
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Visi Misi */
+        .vm-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vm-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 32px;
+        }
+
+        .vm-card h3 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: #1c1917;
+        }
+
+        .vm-card ul {
+            list-style: none;
+        }
+
+        .vm-card li {
+            margin-bottom: 1rem;
+            color: #57534e;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .vm-card li::before {
+            content: '—';
+            color: #d6d3d1;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #e7e5e4;
+            margin: 0 auto 1.5rem;
+            background-image: url('https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .team-card h4 {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card p {
+            color: #78716c;
+            font-size: 0.875rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: #e7e5e4;
+            border-radius: 24px;
+            transition: all 0.3s;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            padding: 2rem;
+            background: white;
+            border-radius: 32px;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h4 {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #1c1917;
+        }
+
+        .contact-item p {
+            color: #78716c;
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-input {
+            padding: 1rem 1.5rem;
+            border: 1px solid #e7e5e4;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1c1917;
+        }
+
+        textarea.form-input {
+            border-radius: 24px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1c1917;
+            color: #a8a29e;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: #a8a29e;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fafaf9;
+                padding: 2rem;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                border-bottom: 1px solid #e7e5e4;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid,
+            .vm-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .hero-badge {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Pimpinan Ranting<span> Jambudesa</span></a>
+            <div class="nav-links">
+                <a href="#home">Beranda</a>
+                <a href="#about">Tentang</a>
+                <a href="#visi-misi">Visi Misi</a>
+                <a href="#program">Program</a>
+                <a href="#team">Pengurus</a>
+                <a href="#gallery">Galeri</a>
+                <a href="#contact">Kontak</a>
+            </div>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <div class="hero-badge">IKATAN PELAJAR NAHDLATUL ULAMA</div>
+            <h1>Belajar,<br>Berjuang, Bertaqwa</h1>
+            <p>Membangun generasi muda yang berilmu, berakhlak, dan berkontribusi untuk kemajuan bangsa</p>
+            <div>
+                <a href="#about" class="btn">Jelajahi</a>
+                <a href="#contact" class="btn btn-outline">Gabung</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container" data-aos="fade-up"
+        data-aos-duration="2000">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="1000">
+                <h2>Tentang Kami</h2>
+                <p class="section-subtitle">Organisasi pelajar terbesar di bawah naungan Nahdlatul Ulama</p>
+            </div>
+            <div class="about-grid" data-aos="fade-up"
+        data-aos-duration="2000">
+                <div class="about-content">
+                    <p>IPNU IPPNU adalah wadah pengembangan potensi pelajar dan generasi muda untuk menjadi kader yang beriman, berilmu, dan berakhlakul karimah.</p>
+                    <p>Dengan semangat Ahlussunnah Wal Jama'ah, kami berkomitmen untuk mencetak generasi yang berkontribusi positif bagi agama, bangsa, dan negara.</p>
+                    <div class="stats" data-aos="fade-up"
+        data-aos-duration="2000">
+                        <div class="stat-item">
+                            <h4>30+</h4>
+                            <p>Anggota Aktif</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>10+</h4>
+                            <p>Program Kerja</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="100"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="visi-misi">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="2000">
+                <h2>Visi & Misi</h2>
+                <p class="section-subtitle" data-aos="fade-up"
+        data-aos-duration="2000">Landasan perjuangan organisasi kami</p>
+            </div>
+            <div class="vm-grid">
+                <div class="vm-card" data-aos="fade-left"
+        data-aos-duration="2000">
+                    <h3>Visi</h3>
+                    <p style="font-size: 1.25rem; color: #1c1917; line-height: 1.6;">Terwujudnya generasi pelajar yang beriman, bertaqwa, berilmu, berakhlakul karimah, dan berwawasan kebangsaan berdasarkan Ahlussunnah Wal Jama'ah.</p>
+                </div>
+                <div class="vm-card" data-aos="fade-right"
+        data-aos-duration="2000">
+                    <h3>Misi</h3>
+                    <ul>
+                        <li>Membina pemahaman keagamaan Ahlussunnah Wal Jama'ah</li>
+                        <li>Meningkatkan kualitas pendidikan dan SDM pelajar</li>
+                        <li>Mengembangkan potensi dan kreativitas generasi muda</li>
+                        <li>Memperkuat ukhuwah Islamiyah dan nasionalisme</li>
+                        <li>Berperan aktif dalam kegiatan sosial kemasyarakatan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="program">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-100">
+                <h2>Program Kerja</h2>
+                <p class="section-subtitle">Kegiatan rutin yang kami selenggarakan</p>
+            </div>
+            <div class="grid" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-100">
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Kajian Rutin</h3>
+                    <p>Kajian keislaman dan ke-NU-an setiap pekan untuk meningkatkan pemahaman agama.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Pelatihan Kader</h3>
+                    <p>Pelatihan dasar kepemimpinan dan pengembangan soft skill bagi anggota.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Bakti Sosial</h3>
+                    <p>Kegiatan sosial membantu masyarakat yang membutuhkan.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h3>Kegiatan Rutin</h3>
+                    <p>Menyelenggarakan berbagai kegiatan untuk mengeratkan hubungan sesama anggota</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">
+                <h2>Pengurus Inti</h2>
+                <p class="section-subtitle" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">Struktur kepengurusan masa khidmat 2024-2026</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card" data-aos="zoom-in"
+                data-aos-duration="1000"
+                data-aos-offset="-100">
+                    <div class="team-image" style="background-image: url('')"></div>
+                    <h4>Nama Ketua IPNU</h4>
+                    <p>Ketua IPNU</p>
+                </div>
+                <div class="team-card" data-aos="zoom-in"
+                data-aos-duration="1000"
+                data-aos-offset="-100">
+                    <div class="team-image" style="background-image: url('')"></div>
+                    <h4>Nama Ketua IPPNU</h4>
+                    <p>Ketua IPPNU</p>
+                </div>
+                <div class="team-card" data-aos="zoom-in"
+                data-aos-duration="1000"
+                data-aos-offset="-100">
+                    <div class="team-image" style="background-image: url('')"></div>
+                    <h4>Nama Sekretaris</h4>
+                    <p>Sekretaris</p>
+                </div>
+                <div class="team-card" data-aos="zoom-in"
+                data-aos-duration="1000"
+                data-aos-offset="-100">
+                    <div class="team-image" style="background-image: url('')"></div>
+                    <h4>Nama Bendahara</h4>
+                    <p>Bendahara</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">
+                <h2>Galeri Kegiatan</h2>
+                <p class="section-subtitle" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">Dokumentasi momen-momen berharga organisasi</p>
+            </div>
+            <div class="gallery-grid" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">
+                <div class="gallery-item" style="background-image: url('')"></div>
+                <div class="gallery-item" style="background-image: url('')"></div>
+                <div class="gallery-item" style="background-image: url('')"></div>
+                <div class="gallery-item" style="background-image: url('')"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">
+                <h2>Hubungi Kami</h2>
+                <p class="section-subtitle" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">Silakan isi form di bawah untuk bergabung atau bertanya</p>
+            </div>
+            <div class="contact-container" data-aos="fade-up"
+        data-aos-duration="2000"
+        data-aos-offset="-200">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>Alamat</h4>
+                        <p>Jl. Jambudesa, RT 01/03 Dusun III kalimanggis, Kecamatan Karanganyar, kabupaten Purbalingga</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Email</h4>
+                        <p>ipnu-ippnu@PRJambudesa.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Telepon</h4>
+                        <p>+62 851-4820-6947</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>Sosial Media</h4>
+                        <p>@pripunippnujambudesa</p>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" class="form-input" placeholder="Nama Lengkap" required>
+                    <input type="email" class="form-input" placeholder="Email" required>
+                    <input type="text" class="form-input" placeholder="Subjek" required>
+                    <textarea class="form-input" placeholder="Pesan" required></textarea>
+                    <button type="submit" class="btn" style="width: fit-content;">Kirim Pesan</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">YouTube</a>
+        </div>
+        <p>© 2024 IPNU IPPNU Jambudesa • All rights reserved</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda akan segera kami respon.');
+            contactForm.reset();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background opacity on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(250, 250, 249, 0.95)';
+            } else {
+                nav.style.background = 'rgba(250, 250, 249, 0.8)';
+            }
+        });
+    </script>
+      <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>
